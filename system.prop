@@ -3,3 +3,10 @@ debug.renderengine.blur_algorithm=kawase2_fix_aliasing
 
 # HWUI (framework prop: vendor_init may not set it from vendor.prop)
 ro.hwui.render_ahead=5
+
+# StrictMode: MistOS only sets persist.sys.strictmode.disable on non-eng builds
+# (vendor/lineage/config/common.mk), so eng builds run StrictMode's Activity-leak
+# check in every bundled app. On each Activity destroy it runs System.gc() twice on
+# the UI thread, which froze the UI for seconds per relaunch on the DerpFest eng build.
+# Also stops per-thread DiskRead/Explicit-GC violation logging in system_server.
+persist.sys.strictmode.disable=true
